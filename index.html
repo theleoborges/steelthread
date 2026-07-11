@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Deployable Agent Diagnostic</title>
 <style>
   :root {
@@ -275,6 +280,7 @@
   .panel h4 { margin: 0 0 14px; font-size: 13px; letter-spacing: 0.16em; color: var(--ink-3); font-weight: 600; }
 
   .radar-wrap { display: flex; justify-content: center; }
+  #radar { max-width: 100%; height: auto; }
   .pillar-rows { display: flex; flex-direction: column; gap: 14px; }
   .pillar-row .pr-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
   .pillar-row .pr-name { font-size: 13.5px; font-weight: 650; }
@@ -308,10 +314,31 @@
     font-size: 12.5px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 24px;
   }
 
+  /* ---------- small screens ---------- */
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px 88px; }
+    header { padding: 40px 0 30px; }
+    .header-meta { flex-wrap: wrap; gap: 8px 20px; }
+    .pillar { margin-top: 36px; }
+    .qlist { padding-left: 36px; gap: 24px; }
+    .qlist::before { left: 13px; }
+    .q-node { left: -36px; width: 28px; height: 28px; }
+    /* let the sticky rail wrap: count + button on top, progress track full-width below */
+    .rail { flex-wrap: wrap; justify-content: space-between; gap: 10px 14px; padding: 12px 14px; }
+    .rail-track { flex-basis: 100%; order: 3; }
+    .plate { padding: 26px 18px 24px; }
+    .panel { padding: 18px; }
+  }
+  @media (max-width: 380px) {
+    h1 { font-size: 34px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
 </style>
+</head>
+<body>
 
 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch light / dark">
   <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
@@ -972,3 +999,5 @@
   }
 })();
 </script>
+</body>
+</html>
